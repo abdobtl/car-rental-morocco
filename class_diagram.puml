@@ -1,0 +1,277 @@
+@startuml
+!theme plain
+title Diagramme de Classes - Car Rental Morocco
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #1976D2
+    ArrowColor #1976D2
+}
+
+' ============================================================
+' CLASSE PROFILE (Utilisateur)
+' ============================================================
+class Profile {
+    - id: UUID <<PK>>
+    - name: String
+    - role: UserRole
+    - status: UserStatus
+    - created_at: DateTime
+    --
+    + register(name: String, email: String, password: String): Profile
+    + login(email: String, password: String): Session
+    + logout(): void
+    + updateProfile(name: String): void
+    + changePassword(oldPassword: String, newPassword: String): void
+    + isAdmin(): Boolean
+    + isActive(): Boolean
+}
+
+' ============================================================
+' CLASSE CAR (Voiture)
+' ============================================================
+class Car {
+    - id: UUID <<PK>>
+    - name: String
+    - model: String
+    - category: String
+    - price_per_day: Decimal
+    - availability: CarAvailability
+    - description: String
+    - image_url: String
+    - created_at: DateTime
+    - updated_at: DateTime
+    --
+    + create(carData: CarInput, imageFile: File): Car
+    + update(id: UUID, carData: CarInput, imageFile: File): Car
+    + delete(id: UUID): void
+    + getById(id: UUID): Car
+    + getAll(): List<Car>
+    + filterByCategory(category: String): List<Car>
+    + filterByPrice(minPrice: Decimal, maxPrice: Decimal): List<Car>
+    + filterByAvailability(available: Boolean): List<Car>
+    + search(query: String): List<Car>
+    + setAvailability(availability: CarAvailability): void
+    + isAvailable(): Boolean
+    + uploadImage(file: File): String
+}
+
+' ============================================================
+' CLASSE RESERVATION (Réservation)
+' ============================================================
+class Reservation {
+    - id: UUID <<PK>>
+    - user_id: UUID <<FK>>
+    - car_id: UUID <<FK>>
+    - start_date: Date
+    - end_date: Date
+    - total_price: Decimal
+    - status: ReservationStatus
+    - payment_status: PaymentStatus
+    - payment_proof_url: String
+    - created_at: DateTime
+    --
+    + create(userId: UUID, carId: UUID, startDate: Date, endDate: Date): Reservation
+    + cancel(id: UUID): void
+    + updateStatus(id: UUID, status: ReservationStatus): void
+    + updatePaymentStatus(id: UUID, paymentStatus: PaymentStatus): void
+    + uploadPaymentProof(id: UUID, proofFile: File): void
+    + getByUserId(userId: UUID): List<Reservation>
+    + getAll(): List<Reservation>
+    + calculateTotalPrice(pricePerDay: Decimal, startDate: Date, endDate: Date): Decimal
+    + calculateDays(startDate: Date, endDate: Date): Integer
+    + isPending(): Boolean
+    + isConfirmed(): Boolean
+    + isCancelled(): Boolean
+    + isPaymentSubmitted(): Boolean
+    + isPaymentConfirmed(): Boolean
+}
+
+' ============================================================
+' CLASSE NOTIFICATION (Notification)
+' ============================================================
+class Notification {
+    - id: UUID <<PK>>
+    - user_id: UUID <<FK>>
+    - type: NotificationType
+    - message: String
+    - is_read: Boolean
+    - created_at: DateTime
+    --
+    + create(userId: UUID, type: NotificationType, message: String): Notification
+    + markAsRead(id: UUID): void
+    + getByUserId(userId: UUID): List<Notification>
+    + getUnreadCount(userId: UUID): Integer
+    + deleteOldNotifications(daysOld: Integer): void
+}
+
+' ============================================================
+' ÉNUMÉRATIONS
+' ============================================================
+enum UserRole {
+    USER
+    ADMIN
+}
+
+enum UserStatus {
+    ACTIVE
+    DISABLED
+}
+
+enum CarAvailability {
+    AVAILABLE
+    UNAVAILABLE
+}
+
+enum ReservationStatus {
+    PENDING
+    CONFIRMED
+    CANCELLED
+}
+
+enum PaymentStatus {
+    UNPAID
+    PROOF_SUBMITTED
+    PAID
+    REJECTED
+}
+
+enum NotificationType {
+    RESERVATION_CREATED
+    RESERVATION_CANCELLED
+}
+
+' ============================================================
+' CLASSES DE SERVICE (Couche métier)
+' ============================================================
+class AuthService {
+    + signUp(name: String, email: String, password: String): Profile
+    + signIn(email: String, password: String): Session
+    + signOut(): void
+    + getSession(): Session
+    + onAuthStateChange(callback: Function): Subscription
+}
+
+class CarService {
+    + getCars(): List<Car>
+    + getCarById(id: UUID): Car
+    + createCar(data: CarInput, imageFile: File): Car
+    + updateCar(id: UUID, data: CarInput, imageFile: File): Car
+    + deleteCar(id: UUID): void
+}
+
+class ReservationService {
+    + getMyReservations(): List<Reservation>
+    + getAllReservations(): List<Reservation>
+    + createReservation(data: ReservationInput): Reservation
+    + cancelReservation(id: UUID): void
+    + updateReservationStatus(id: UUID, status: ReservationStatus): void
+    + updatePaymentStatus(id: UUID, paymentStatus: PaymentStatus): void
+    + uploadPaymentProof(id: UUID, file: File): void
+}
+
+class NotificationService {
+    + getMyNotifications(): List<Notification>
+    + markAsRead(id: UUID): void
+    + subscribeToNotifications(userId: UUID, callback: Function): Subscription
+}
+
+class StorageService {
+    + uploadCarImage(carId: UUID, file: File): String
+    + deleteCarImage(imageUrl: String): void
+    + getCarImageUrl(path: String): String
+}
+
+' ============================================================
+' CLASSES UTILITAIRES
+' ============================================================
+class FilterUtils {
+    + {static} applyFilters(cars: List<Car>, filters: CarFilters): List<Car>
+    + {static} searchCars(cars: List<Car>, query: String): List<Car>
+    + {static} filterByPrice(cars: List<Car>, min: Decimal, max: Decimal): List<Car>
+    + {static} filterByCategory(cars: List<Car>, category: String): List<Car>
+    + {static} filterByAvailability(cars: List<Car>, available: Boolean): List<Car>
+    + {static} sortCars(cars: List<Car>, sortOption: SortOption): List<Car>
+}
+
+class PricingUtils {
+    + {static} calculateDays(startDate: Date, endDate: Date): Integer
+    + {static} calculateTotalPrice(pricePerDay: Decimal, startDate: Date, endDate: Date): Decimal
+}
+
+class DateUtils {
+    + {static} isEndAfterStart(startDate: Date, endDate: Date): Boolean
+    + {static} isStartDateInFuture(startDate: Date): Boolean
+    + {static} isValidDateRange(startDate: Date, endDate: Date): Boolean
+}
+
+' ============================================================
+' RELATIONS ENTRE CLASSES
+' ============================================================
+
+' Relations d'association
+Profile "1" -- "0..*" Reservation : effectue >
+Car "1" -- "0..*" Reservation : est réservée dans >
+Profile "1" -- "0..*" Notification : reçoit >
+
+' Relations de composition (énumérations)
+Profile *-- UserRole
+Profile *-- UserStatus
+Car *-- CarAvailability
+Reservation *-- ReservationStatus
+Reservation *-- PaymentStatus
+Notification *-- NotificationType
+
+' Relations de dépendance (services utilisent les entités)
+AuthService ..> Profile : <<use>>
+CarService ..> Car : <<use>>
+ReservationService ..> Reservation : <<use>>
+ReservationService ..> Car : <<use>>
+ReservationService ..> Profile : <<use>>
+NotificationService ..> Notification : <<use>>
+StorageService ..> Car : <<use>>
+
+' Relations de dépendance (utilitaires)
+CarService ..> FilterUtils : <<use>>
+ReservationService ..> PricingUtils : <<use>>
+ReservationService ..> DateUtils : <<use>>
+
+' Notes explicatives
+note right of Profile
+  Représente un utilisateur du système.
+  Lié 1-à-1 avec auth.users de Supabase.
+  Le rôle détermine les permissions (RLS).
+end note
+
+note right of Car
+  Représente un véhicule disponible
+  à la location. Les images sont stockées
+  dans Supabase Storage (bucket car-images).
+end note
+
+note right of Reservation
+  Représente une réservation de voiture.
+  Le statut évolue : pending → confirmed/cancelled.
+  Le paiement est validé par l'admin.
+end note
+
+note right of Notification
+  Notifications en temps réel via
+  Supabase Realtime (WebSocket).
+  Créées automatiquement lors d'événements.
+end note
+
+note bottom of AuthService
+  Gère l'authentification via Supabase Auth.
+  Génère des JWT pour les sessions.
+  Applique les politiques RLS.
+end note
+
+note bottom of FilterUtils
+  Fonctions utilitaires pour filtrer
+  et trier le catalogue de voitures.
+  Utilisées côté client (React).
+end note
+
+@enduml

@@ -1,0 +1,35 @@
+{
+  "listing": {
+    "title": "Available Cars",
+    "noCarsFound": "No cars found matching your criteria.",
+    "searchPlaceholder": "Search by name or model...",
+    "pricePerDay": "/ day",
+    "category": "Category",
+    "availability": "Availability",
+    "available": "Available",
+    "unavailable": "Unavailable"
+  },
+  "filters": {
+    "title": "Filters",
+    "priceRange": "Price range",
+    "minPrice": "Min price",
+    "maxPrice": "Max price",
+    "category": "Category",
+    "allCategories": "All categories",
+    "availability": "Availability",
+    "allAvailability": "All",
+    "reset": "Reset filters"
+  },
+  "sort": {
+    "label": "Sort by",
+    "default": "Most recent",
+    "priceAsc": "Price: low to high",
+    "priceDesc": "Price: high to low"
+  },
+  "detail": {
+    "description": "Description",
+    "noDescription": "No description available.",
+    "unavailableMessage": "This car is currently unavailable for booking.",
+    "pricePerDay": "per day"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "booking": {
+    "title": "احجز هذه السيارة",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ النهاية",
+    "totalPrice": "السعر الإجمالي",
+    "confirmationText": "بالتأكيد، أنت توافق على شروط وأحكام الإيجار.",
+    "submitButton": "تأكيد الحجز"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "confirmed": "مؤكد",
+    "cancelled": "ملغى"
+  },
+  "dashboard": {
+    "title": "حجوزاتي",
+    "noReservations": "ليس لديك أي حجوزات بعد.",
+    "car": "السيارة",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ النهاية",
+    "totalPrice": "الإجمالي",
+    "status": "الحالة",
+    "actions": "الإجراءات"
+  },
+  "cancel": {
+    "confirmTitle": "إلغاء الحجز",
+    "confirmMessage": "هل أنت متأكد من رغبتك في إلغاء هذا الحجز؟ لا يمكن التراجع عن هذا الإجراء.",
+    "confirmButton": "نعم، إلغاء",
+    "cancelButton": "الاحتفاظ بالحجز"
+  },
+  "confirmation": {
+    "title": "تم تأكيد الحجز!",
+    "message": "تم إنشاء حجزك بنجاح.",
+    "viewDashboard": "عرض حجوزاتي"
+  }
+}

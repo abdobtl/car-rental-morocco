@@ -1,0 +1,71 @@
+{
+  "dashboard": {
+    "title": "Admin Dashboard",
+    "totalCars": "Total Cars",
+    "totalReservations": "Total Reservations",
+    "totalUsers": "Total Users"
+  },
+  "cars": {
+    "title": "Manage Cars",
+    "addCar": "Add car",
+    "editCar": "Edit car",
+    "deleteCar": "Delete car",
+    "deleteConfirm": "Are you sure you want to delete this car?",
+    "table": {
+      "name": "Name",
+      "model": "Model",
+      "category": "Category",
+      "pricePerDay": "Price/day",
+      "availability": "Availability",
+      "actions": "Actions"
+    },
+    "form": {
+      "name": "Car name",
+      "model": "Model",
+      "category": "Category",
+      "pricePerDay": "Price per day",
+      "availability": "Availability",
+      "description": "Description",
+      "image": "Car image",
+      "saveButton": "Save car"
+    }
+  },
+  "users": {
+    "title": "Manage Users",
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "createdAt": "Registered",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "role": {
+      "user": "Client",
+      "admin": "Admin"
+    }
+  },
+  "reservations": {
+    "title": "All Reservations",
+    "table": {
+      "client": "Client",
+      "car": "Car",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "totalPrice": "Total",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "cars": "Cars",
+    "addLuxuryCars": "Add Luxury Cars",
+    "users": "Users",
+    "reservations": "Reservations"
+  }
+}

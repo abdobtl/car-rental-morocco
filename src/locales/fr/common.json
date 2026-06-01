@@ -1,0 +1,30 @@
+{
+  "appName": "Location Voiture Maroc",
+  "loading": "Chargement...",
+  "nav": {
+    "home": "Accueil",
+    "dashboard": "Mes réservations",
+    "admin": "Administration",
+    "login": "Connexion",
+    "register": "S'inscrire",
+    "logout": "Déconnexion"
+  },
+  "buttons": {
+    "bookNow": "Réserver maintenant",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "back": "Retour",
+    "retry": "Réessayer",
+    "reload": "Recharger",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "submit": "Soumettre"
+  },
+  "languages": {
+    "en": "Anglais",
+    "fr": "Français",
+    "ar": "Arabe"
+  }
+}

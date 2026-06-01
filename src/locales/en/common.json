@@ -1,0 +1,30 @@
+{
+  "appName": "Car Rental Morocco",
+  "loading": "Loading...",
+  "nav": {
+    "home": "Home",
+    "dashboard": "My Reservations",
+    "admin": "Admin",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  },
+  "buttons": {
+    "bookNow": "Book Now",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "retry": "Retry",
+    "reload": "Reload",
+    "confirm": "Confirm",
+    "close": "Close",
+    "submit": "Submit"
+  },
+  "languages": {
+    "en": "English",
+    "fr": "French",
+    "ar": "Arabic"
+  }
+}

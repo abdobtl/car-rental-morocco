@@ -1,0 +1,36 @@
+{
+  "booking": {
+    "title": "Réserver cette voiture",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "totalPrice": "Prix total",
+    "confirmationText": "En confirmant, vous acceptez les conditions générales de location.",
+    "submitButton": "Confirmer la réservation"
+  },
+  "status": {
+    "pending": "En attente",
+    "confirmed": "Confirmée",
+    "cancelled": "Annulée"
+  },
+  "dashboard": {
+    "title": "Mes réservations",
+    "noReservations": "Vous n'avez pas encore de réservations.",
+    "car": "Voiture",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "totalPrice": "Total",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "cancel": {
+    "confirmTitle": "Annuler la réservation",
+    "confirmMessage": "Êtes-vous sûr de vouloir annuler cette réservation ? Cette action est irréversible.",
+    "confirmButton": "Oui, annuler",
+    "cancelButton": "Conserver la réservation"
+  },
+  "confirmation": {
+    "title": "Réservation confirmée !",
+    "message": "Votre réservation a été créée avec succès.",
+    "viewDashboard": "Voir mes réservations"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "listing": {
+    "title": "السيارات المتاحة",
+    "noCarsFound": "لم يتم العثور على سيارات تطابق معاييرك.",
+    "searchPlaceholder": "ابحث بالاسم أو الطراز...",
+    "pricePerDay": "/ يوم",
+    "category": "الفئة",
+    "availability": "التوفر",
+    "available": "متاح",
+    "unavailable": "غير متاح"
+  },
+  "filters": {
+    "title": "الفلاتر",
+    "priceRange": "نطاق السعر",
+    "minPrice": "الحد الأدنى",
+    "maxPrice": "الحد الأقصى",
+    "category": "الفئة",
+    "allCategories": "جميع الفئات",
+    "availability": "التوفر",
+    "allAvailability": "الكل",
+    "reset": "إعادة تعيين الفلاتر"
+  },
+  "sort": {
+    "label": "ترتيب حسب",
+    "default": "الأحدث",
+    "priceAsc": "السعر: من الأقل إلى الأعلى",
+    "priceDesc": "السعر: من الأعلى إلى الأقل"
+  },
+  "detail": {
+    "description": "الوصف",
+    "noDescription": "لا يوجد وصف متاح.",
+    "unavailableMessage": "هذه السيارة غير متاحة للحجز حالياً.",
+    "pricePerDay": "في اليوم"
+  }
+}

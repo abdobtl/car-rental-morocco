@@ -1,0 +1,35 @@
+{
+  "listing": {
+    "title": "Voitures disponibles",
+    "noCarsFound": "Aucune voiture trouvée selon vos critères.",
+    "searchPlaceholder": "Rechercher par nom ou modèle...",
+    "pricePerDay": "/ jour",
+    "category": "Catégorie",
+    "availability": "Disponibilité",
+    "available": "Disponible",
+    "unavailable": "Indisponible"
+  },
+  "filters": {
+    "title": "Filtres",
+    "priceRange": "Fourchette de prix",
+    "minPrice": "Prix min",
+    "maxPrice": "Prix max",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "availability": "Disponibilité",
+    "allAvailability": "Toutes",
+    "reset": "Réinitialiser les filtres"
+  },
+  "sort": {
+    "label": "Trier par",
+    "default": "Plus récent",
+    "priceAsc": "Prix : croissant",
+    "priceDesc": "Prix : décroissant"
+  },
+  "detail": {
+    "description": "Description",
+    "noDescription": "Aucune description disponible.",
+    "unavailableMessage": "Cette voiture est actuellement indisponible à la réservation.",
+    "pricePerDay": "par jour"
+  }
+}

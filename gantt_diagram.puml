@@ -1,0 +1,174 @@
+@startgantt
+!theme plain
+title Diagramme de Gantt - Car Rental Morocco
+subtitle Projet de Fin d Annee 2025-2026
+
+printscale weekly
+projectscale weekly
+
+Project starts 2026-02-16
+
+' PHASE 1 : ANALYSE ET SPECIFICATION (Semaines 1-2)
+[Analyse du contexte] as [ANALYSE1] lasts 3 days
+[Etude des solutions existantes] as [ANALYSE2] lasts 4 days
+[Analyse de 5 articles scientifiques] as [ANALYSE3] lasts 3 days
+[Identification des acteurs] as [ANALYSE4] lasts 2 days
+[Specification besoins fonctionnels] as [ANALYSE5] lasts 3 days
+[Specification besoins non fonctionnels] as [ANALYSE6] lasts 2 days
+[Redaction cahier des charges] as [ANALYSE7] lasts 3 days
+
+[ANALYSE2] starts at [ANALYSE1]'s end
+[ANALYSE3] starts at [ANALYSE2]'s end
+[ANALYSE4] starts at [ANALYSE3]'s end
+[ANALYSE5] starts at [ANALYSE4]'s end
+[ANALYSE6] starts at [ANALYSE5]'s end
+[ANALYSE7] starts at [ANALYSE6]'s end
+
+[Jalon 1: Analyse terminee] as [M1] happens at [ANALYSE7]'s end
+
+' PHASE 2 : MODELISATION ET CONCEPTION (Semaines 3-4)
+[Modele Conceptuel de Donnees MCD] as [CONCEPTION1] lasts 4 days
+[Structure base de donnees PostgreSQL] as [CONCEPTION2] lasts 3 days
+[Diagramme des cas d utilisation] as [CONCEPTION3] lasts 3 days
+[Diagrammes de sequence] as [CONCEPTION4] lasts 4 days
+[Diagramme de classes] as [CONCEPTION5] lasts 3 days
+[Maquettes UI UX Figma] as [CONCEPTION6] lasts 4 days
+[Architecture systeme] as [CONCEPTION7] lasts 3 days
+
+[CONCEPTION1] starts at [M1]'s end
+[CONCEPTION2] starts at [CONCEPTION1]'s end
+[CONCEPTION3] starts at [CONCEPTION1]'s end
+[CONCEPTION4] starts at [CONCEPTION3]'s end
+[CONCEPTION5] starts at [CONCEPTION4]'s end
+[CONCEPTION6] starts at [CONCEPTION1]'s end
+[CONCEPTION7] starts at [CONCEPTION2]'s end
+
+[Jalon 2: Conception validee] as [M2] happens at [CONCEPTION7]'s end
+
+' PHASE 3 : DEVELOPPEMENT (Semaines 5-9)
+
+' Backend et Base de donnees
+[Configuration Supabase] as [DEV_BACK1] lasts 2 days
+[Migrations SQL tables] as [DEV_BACK2] lasts 2 days
+[Triggers et fonctions] as [DEV_BACK3] lasts 2 days
+[Politiques RLS] as [DEV_BACK4] lasts 3 days
+[Configuration Storage] as [DEV_BACK5] lasts 2 days
+[Tests backend] as [DEV_BACK6] lasts 2 days
+
+[DEV_BACK1] starts at [M2]'s end
+[DEV_BACK2] starts at [DEV_BACK1]'s end
+[DEV_BACK3] starts at [DEV_BACK2]'s end
+[DEV_BACK4] starts at [DEV_BACK3]'s end
+[DEV_BACK5] starts at [DEV_BACK4]'s end
+[DEV_BACK6] starts at [DEV_BACK5]'s end
+
+' Frontend Infrastructure
+[Setup React TypeScript Vite] as [DEV_FRONT1] lasts 1 day
+[Configuration TailwindCSS] as [DEV_FRONT2] lasts 2 days
+[Systeme de design theme luxury] as [DEV_FRONT3] lasts 3 days
+[Composants UI reutilisables] as [DEV_FRONT4] lasts 4 days
+[Configuration i18n FR EN AR] as [DEV_FRONT5] lasts 3 days
+[Configuration routing] as [DEV_FRONT6] lasts 2 days
+
+[DEV_FRONT1] starts at [M2]'s end
+[DEV_FRONT2] starts at [DEV_FRONT1]'s end
+[DEV_FRONT3] starts at [DEV_FRONT2]'s end
+[DEV_FRONT4] starts at [DEV_FRONT3]'s end
+[DEV_FRONT5] starts at [DEV_FRONT1]'s end
+[DEV_FRONT6] starts at [DEV_FRONT5]'s end
+
+' Frontend Authentification
+[Module authentification] as [DEV_AUTH1] lasts 3 days
+[Page inscription] as [DEV_AUTH2] lasts 2 days
+[Page connexion] as [DEV_AUTH3] lasts 2 days
+[Context Auth ProtectedRoute] as [DEV_AUTH4] lasts 2 days
+
+[DEV_AUTH1] starts at [DEV_FRONT6]'s end
+[DEV_AUTH2] starts at [DEV_AUTH1]'s end
+[DEV_AUTH3] starts at [DEV_AUTH1]'s end
+[DEV_AUTH4] starts at [DEV_AUTH3]'s end
+
+' Frontend Module Client
+[Page accueil catalogue] as [DEV_CLIENT1] lasts 4 days
+[Filtres et recherche] as [DEV_CLIENT2] lasts 3 days
+[Page detail voiture] as [DEV_CLIENT3] lasts 3 days
+[Formulaire reservation] as [DEV_CLIENT4] lasts 3 days
+[Page paiement upload] as [DEV_CLIENT5] lasts 3 days
+[Dashboard client] as [DEV_CLIENT6] lasts 3 days
+[Page profil] as [DEV_CLIENT7] lasts 2 days
+
+[DEV_CLIENT1] starts at [DEV_AUTH4]'s end
+[DEV_CLIENT2] starts at [DEV_CLIENT1]'s end
+[DEV_CLIENT3] starts at [DEV_CLIENT1]'s end
+[DEV_CLIENT4] starts at [DEV_CLIENT3]'s end
+[DEV_CLIENT5] starts at [DEV_CLIENT4]'s end
+[DEV_CLIENT6] starts at [DEV_CLIENT5]'s end
+[DEV_CLIENT7] starts at [DEV_CLIENT6]'s end
+
+' Frontend Module Admin
+[Layout admin sidebar] as [DEV_ADMIN1] lasts 2 days
+[Dashboard admin stats] as [DEV_ADMIN2] lasts 4 days
+[Gestion voitures CRUD] as [DEV_ADMIN3] lasts 4 days
+[Gestion utilisateurs] as [DEV_ADMIN4] lasts 3 days
+[Gestion reservations] as [DEV_ADMIN5] lasts 4 days
+[Validation paiements] as [DEV_ADMIN6] lasts 2 days
+
+[DEV_ADMIN1] starts at [DEV_CLIENT7]'s end
+[DEV_ADMIN2] starts at [DEV_ADMIN1]'s end
+[DEV_ADMIN3] starts at [DEV_ADMIN1]'s end
+[DEV_ADMIN4] starts at [DEV_ADMIN3]'s end
+[DEV_ADMIN5] starts at [DEV_ADMIN4]'s end
+[DEV_ADMIN6] starts at [DEV_ADMIN5]'s end
+
+' Fonctionnalites avancees
+[Notifications temps reel] as [DEV_ADV1] lasts 3 days
+[Carousel 3D voitures] as [DEV_ADV2] lasts 3 days
+[Chatbot IA Gemini] as [DEV_ADV3] lasts 3 days
+[Animations et effets] as [DEV_ADV4] lasts 2 days
+
+[DEV_ADV1] starts at [DEV_ADMIN6]'s end
+[DEV_ADV2] starts at [DEV_ADV1]'s end
+[DEV_ADV3] starts at [DEV_ADV1]'s end
+[DEV_ADV4] starts at [DEV_ADV3]'s end
+
+[Jalon 3: Developpement termine] as [M3] happens at [DEV_ADV4]'s end
+
+' PHASE 4 : TESTS ET OPTIMISATION (Semaines 10-11)
+[Tests unitaires Vitest] as [TEST1] lasts 4 days
+[Tests integration] as [TEST2] lasts 3 days
+[Tests fonctionnels manuels] as [TEST3] lasts 4 days
+[Tests responsive mobile tablette] as [TEST4] lasts 3 days
+[Tests multilingues RTL] as [TEST5] lasts 2 days
+[Audit de securite] as [TEST6] lasts 3 days
+[Optimisation performances] as [TEST7] lasts 3 days
+[Correction bugs] as [TEST8] lasts 4 days
+
+[TEST1] starts at [M3]'s end
+[TEST2] starts at [TEST1]'s end
+[TEST3] starts at [TEST1]'s end
+[TEST4] starts at [TEST3]'s end
+[TEST5] starts at [TEST4]'s end
+[TEST6] starts at [TEST2]'s end
+[TEST7] starts at [TEST6]'s end
+[TEST8] starts at [TEST7]'s end
+
+[Jalon 4: Tests valides] as [M4] happens at [TEST8]'s end
+
+' PHASE 5 : DOCUMENTATION ET SOUTENANCE (Semaine 12)
+[Redaction rapport PFA] as [DOC1] lasts 5 days
+[Documentation technique] as [DOC2] lasts 3 days
+[Guide installation] as [DOC3] lasts 2 days
+[Preparation presentation] as [DOC4] lasts 3 days
+[Repetition soutenance] as [DOC5] lasts 2 days
+[Deploiement production] as [DOC6] lasts 2 days
+
+[DOC1] starts at [M4]'s end
+[DOC2] starts at [DOC1]'s end
+[DOC3] starts at [DOC2]'s end
+[DOC4] starts at [DOC1]'s end
+[DOC5] starts at [DOC4]'s end
+[DOC6] starts at [DOC3]'s end
+
+[Jalon 5: Soutenance] as [M5] happens 2026-05-18
+
+@endgantt

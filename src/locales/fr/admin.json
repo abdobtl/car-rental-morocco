@@ -1,0 +1,70 @@
+{
+  "dashboard": {
+    "title": "Tableau de bord",
+    "totalCars": "Total voitures",
+    "totalReservations": "Total réservations",
+    "totalUsers": "Total utilisateurs"
+  },
+  "cars": {
+    "title": "Gestion des voitures",
+    "addCar": "Ajouter une voiture",
+    "editCar": "Modifier la voiture",
+    "deleteCar": "Supprimer la voiture",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette voiture ?",
+    "table": {
+      "name": "Nom",
+      "model": "Modèle",
+      "category": "Catégorie",
+      "pricePerDay": "Prix/jour",
+      "availability": "Disponibilité",
+      "actions": "Actions"
+    },
+    "form": {
+      "name": "Nom de la voiture",
+      "model": "Modèle",
+      "category": "Catégorie",
+      "pricePerDay": "Prix par jour",
+      "availability": "Disponibilité",
+      "description": "Description",
+      "image": "Image de la voiture",
+      "saveButton": "Enregistrer la voiture"
+    }
+  },
+  "users": {
+    "title": "Gestion des utilisateurs",
+    "table": {
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "status": "Statut",
+      "createdAt": "Inscrit le",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Actif",
+      "disabled": "Désactivé"
+    },
+    "role": {
+      "user": "Client",
+      "admin": "Administrateur"
+    }
+  },
+  "reservations": {
+    "title": "Toutes les réservations",
+    "table": {
+      "client": "Client",
+      "car": "Voiture",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "totalPrice": "Total",
+      "status": "Statut",
+      "actions": "Actions"
+    }
+  },
+  "sidebar": {
+    "dashboard": "Tableau de bord",
+    "cars": "Voitures",
+    "users": "Utilisateurs",
+    "reservations": "Réservations"
+  }
+}

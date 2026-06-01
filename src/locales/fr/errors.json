@@ -1,0 +1,10 @@
+{
+  "networkError": "Une erreur réseau s'est produite. Veuillez vérifier votre connexion.",
+  "notFound": "La ressource demandée est introuvable.",
+  "permissionDenied": "Vous n'avez pas la permission d'effectuer cette action.",
+  "retry": "Réessayer",
+  "generic": "Une erreur inattendue s'est produite.",
+  "pageNotFound": "Page introuvable.",
+  "pageNotFoundMessage": "La page que vous recherchez n'existe pas.",
+  "goHome": "Retour à l'accueil"
+}

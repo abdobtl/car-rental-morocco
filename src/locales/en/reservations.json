@@ -1,0 +1,36 @@
+{
+  "booking": {
+    "title": "Book this car",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "totalPrice": "Total price",
+    "confirmationText": "By confirming, you agree to the rental terms and conditions.",
+    "submitButton": "Confirm booking"
+  },
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
+  },
+  "dashboard": {
+    "title": "My Reservations",
+    "noReservations": "You have no reservations yet.",
+    "car": "Car",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "totalPrice": "Total",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "cancel": {
+    "confirmTitle": "Cancel reservation",
+    "confirmMessage": "Are you sure you want to cancel this reservation? This action cannot be undone.",
+    "confirmButton": "Yes, cancel",
+    "cancelButton": "Keep reservation"
+  },
+  "confirmation": {
+    "title": "Booking confirmed!",
+    "message": "Your reservation has been successfully created.",
+    "viewDashboard": "View my reservations"
+  }
+}

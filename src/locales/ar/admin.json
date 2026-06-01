@@ -1,0 +1,71 @@
+{
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "totalCars": "إجمالي السيارات",
+    "totalReservations": "إجمالي الحجوزات",
+    "totalUsers": "إجمالي المستخدمين"
+  },
+  "cars": {
+    "title": "إدارة السيارات",
+    "addCar": "إضافة سيارة",
+    "editCar": "تعديل السيارة",
+    "deleteCar": "حذف السيارة",
+    "deleteConfirm": "هل أنت متأكد من رغبتك في حذف هذه السيارة؟",
+    "table": {
+      "name": "الاسم",
+      "model": "الطراز",
+      "category": "الفئة",
+      "pricePerDay": "السعر/يوم",
+      "availability": "التوفر",
+      "actions": "الإجراءات"
+    },
+    "form": {
+      "name": "اسم السيارة",
+      "model": "الطراز",
+      "category": "الفئة",
+      "pricePerDay": "السعر في اليوم",
+      "availability": "التوفر",
+      "description": "الوصف",
+      "image": "صورة السيارة",
+      "saveButton": "حفظ السيارة"
+    }
+  },
+  "users": {
+    "title": "إدارة المستخدمين",
+    "table": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "role": "الدور",
+      "status": "الحالة",
+      "createdAt": "تاريخ التسجيل",
+      "actions": "الإجراءات"
+    },
+    "status": {
+      "active": "نشط",
+      "disabled": "معطل"
+    },
+    "role": {
+      "user": "عميل",
+      "admin": "مدير"
+    }
+  },
+  "reservations": {
+    "title": "جميع الحجوزات",
+    "table": {
+      "client": "العميل",
+      "car": "السيارة",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "totalPrice": "الإجمالي",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    }
+  },
+  "sidebar": {
+    "dashboard": "لوحة التحكم",
+    "cars": "السيارات",
+    "addLuxuryCars": "إضافة سيارات فاخرة",
+    "users": "المستخدمون",
+    "reservations": "الحجوزات"
+  }
+}
